@@ -1,4 +1,4 @@
-let plantsArray = [];
+let plantsArray = []
 fetch('./assets/plants.json')
     .then(response => response.json())
     .then(data => {
@@ -18,9 +18,12 @@ fetch('./assets/plants.json')
             return somme
         }
 
-        
+        function valeurInvenataire() {
+            let somme = plantsArray.reduce((acc, plant) => acc + (plant.price * plant.quantity), 0)
+            return somme
+        }
 
-        
+
 
         const statistiqueBoard = document.getElementById('statistiqueBoard')
 
@@ -54,7 +57,7 @@ fetch('./assets/plants.json')
 
         const unitspNbr2 = document.createElement('p')
         unitspNbr2.classList = 'font-bold text-3xl'
-        unitspNbr2.textContent = `${unitsNumber()}`
+        unitspNbr2.textContent = `${unitsNumber()} Unités`
         unitsEnStockDiv.appendChild(unitspNbr2)
 
         const unitspNbr3 = document.createElement('p')
@@ -62,14 +65,29 @@ fetch('./assets/plants.json')
         unitspNbr3.textContent = 'Unités en stock'
         unitsEnStockDiv.appendChild(unitspNbr3)
 
+        const valeurInventaireDiv = document.createElement('div')
+        valeurInventaireDiv.classList = 'h-[168px] flex flex-col gap-3 pt-7.5 pl-9 bg-white w-full sm:w-[245px] rounded-xl border border-gray-200'
+        statistiqueBoard.appendChild(valeurInventaireDiv)
 
+        const valInventairep1 = document.createElement('p')
+        valInventairep1.classList = 'font-extrabold text-sm text-[#7C887E]'
+        valInventairep1.textContent = 'Indicateur ✨'
+        valeurInventaireDiv.appendChild(valInventairep1)
 
+        const valInventairep2 = document.createElement('p')
+        valInventairep2.classList = 'font-bold text-3xl'
+        valInventairep2.textContent = `${valeurInvenataire()} DH`
+        valeurInventaireDiv.appendChild(valInventairep2)
 
+        const valInventairep3 = document.createElement('p')
+        valInventairep3.classList = 'font-extrabold text-[#7C887E]'
+        valInventairep3.textContent = 'Valeur de l’inventaire'
+        valeurInventaireDiv.appendChild(valInventairep3)
 
         affichageDesPlantes(plantsArray)
 
         function affichageDesPlantes(arr) {
-            plantsArray.forEach(plant => {
+            arr.forEach(plant => {
 
                 const article = document.createElement('article')
                 article.classList = 'bg-white rounded-xl border border-gray-200 shadow-sm p-4 w-full max-w-sm'
@@ -172,33 +190,111 @@ fetch('./assets/plants.json')
         const formModal = document.getElementById('formModal')
         const btnSauvegarder = document.getElementById('btnSauvegarder')
         const form = document.forms['form']
+
         console.log(form)
+
         btnAjouter.addEventListener('click', event => {
             formModal.classList.remove('hidden')
         })
 
-        btnSauvegarder.addEventListener('click', event => {
-            event.preventDefault()
-            let name = form.nom.value
-            let nameRegex = /^[a-zA-Z_-]{2,}$/
-            let scientificName = form.nomScientifique.value
-            let scientificNameRegex = /^[a-zA-Z_-]{6,}$/
-            let category = form.categorie.value
-            let categoryRegex = /^[a-zA-Z_-]{2,}$/
-            let watering = form.arrosage.value
-            let wateringRegex = /^(fréquent|modéré|faible)$/
-            let exposition = form.exposition.value
-            let expositionRegex = /^(mi-ombre|plein soleil|lumière indirecte)$/
-            let quantity = form.quantity.value
-            let quantityRegex = /^\d+$/
-            let price = form.quantity.value
-            let priceRegex = /^\d+(\.\d+)?$/
+        const closeFormBtn = document.getElementById('closeFormBtn')
 
-            if (nameRegex.test(name.trim()) && scientificNameRegex.test(scientificName.trim()) && categoryRegex.test(category.trim()) && wateringRegex.test(watering.toLowerCase().trim()) && expositionRegex.test(exposition.toLowerCase()) && quantityRegex.test(quantity) && priceRegex.test(price)) {
-                console.log({ name, scientificName, category, watering, exposition, quantity, price })
-            }
-
+        closeFormBtn.addEventListener('click', event => {
+            formModal.classList.add('hidden')
         })
 
+        const nomMessageError = document.getElementById('nomMessageError')
+        const nomScMessageError = document.getElementById('nomScMessageError')
+        const categorieMessageError = document.getElementById('categorieMessageError')
+        const arrosageMessageError = document.getElementById('arrosageMessageError')
+        const expositionMessageError = document.getElementById('expositionMessageError')
+        const quantityMessageError = document.getElementById('quantityMessageError')
+        const prixMessageError = document.getElementById('prixMessageError')
 
+        const nameRegex = /^(?=.*[a-zA-ZÀ-ÿœŒæÆ])[a-zA-ZÀ-ÿœŒæÆ _-]{2,}$/
+        const scientificNameRegex = /^(?=.*[a-zA-ZÀ-ÿœŒæÆ])[a-zA-ZÀ-ÿœŒæÆ _-]{6,}$/
+        const categorieRegex = /^(Aromatique|Succulente|Plante d'intérieur|Arbre fruitier|Plante ornementale)$/
+        const quantityRegex = /^\d+$/
+        const priceRegex = /^\d+(\.\d+)?$/
+        const wateringRegex = /^(Fréquent|Modéré|Faible)$/
+        const expositionRegex = /^(Mi-ombre|Plein soleil|Ombre|Lumière indirecte)$/
+
+        function validationRegex() {
+
+            Name = form.nom.value
+            scientificName = form.nomScientifique.value
+            category = form.categorie.value
+            watering = form.arrosage.value
+            exposition = form.exposition.value
+            quantity = form.quantity.value
+            price = form.prix.value
+
+            let valid = true
+
+            const messagesError = [
+                nomMessageError,
+                nomScMessageError,
+                categorieMessageError,
+                arrosageMessageError,
+                expositionMessageError,
+                quantityMessageError,
+                prixMessageError
+            ]
+
+            messagesError.forEach(message => {
+                message.classList.add('hidden')
+                message.textContent = ''
+            })
+
+            if (!nameRegex.test(Name)) {
+                valid = false
+                nomMessageError.classList.remove('hidden')
+                nomMessageError.textContent = 'Veuillez saisir au moins 2 caractères contenant au moins une lettre (lettres, espaces, tirets - et _ uniquement).'
+            }
+            if (!scientificNameRegex.test(scientificName)) {
+                valid = false
+                nomScMessageError.classList.remove('hidden')
+                nomScMessageError.textContent = 'Veuillez saisir au moins 6 caractères contenant au moins une lettre (lettres, espaces, tirets - et _ uniquement).'
+            }
+            if (!categorieRegex.test(category)) {
+                valid = false
+                categorieMessageError.classList.remove('hidden')
+                categorieMessageError.textContent = `Veuillez sélectionner une categorie valide parmi : Aromatique, Succulente, Plante d'intérieur, Arbre fruitier ou Plante ornementale.`
+            }
+            if (!wateringRegex.test(watering)) {
+                valid = false
+                arrosageMessageError.classList.remove('hidden')
+                arrosageMessageError.textContent = 'Veuillez sélectionner une fréquence valide parmi : Fréquent, Modéré ou Faible.'
+            }
+            if (!expositionRegex.test(exposition)) {
+                valid = false
+                expositionMessageError.classList.remove('hidden')
+                expositionMessageError.textContent = 'Veuillez choisir une exposition valide parmi : Mi-ombre, Plein soleil, Ombre ou Lumière indirecte.'
+            }
+            if (!quantityRegex.test(quantity)) {
+                valid = false
+                quantityMessageError.classList.remove('hidden')
+                quantityMessageError.textContent = 'Veuillez saisir uniquement un nombre entier (chiffres sans virgule ni point).'
+            }
+            if (!priceRegex.test(price)) {
+                valid = false
+                prixMessageError.classList.remove('hidden')
+                prixMessageError.textContent = 'Veuillez saisir un nombre valide en utilisant un point pour les décimales (ex. : 12.5).'
+            }
+
+            return valid
+        }
+
+        btnSauvegarder.addEventListener('click', event => {
+            event.preventDefault()
+            validationRegex()
+            console.log(validationRegex())
+            if (validationRegex() === false) {
+                console.log('valid false')
+            }
+            if (validationRegex() === true) {
+                plantsArray.push({ name: Name, scientificName, category, watering, exposition, quantity, price, image: './assets/image2.png' })
+            }
+            affichageDesPlantes(plantsArray)
+        })
     })
