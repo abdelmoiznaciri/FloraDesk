@@ -3,3 +3,29 @@ Succulente
 Plante d'intérieur
 Arbre fruitier
 Plante ornementale
+
+<div class="flex gap-2">
+    <button class="w-full bg-gray-500 hover:bg-gray-900 text-white py-2 rounded-lg text-sm font-medium transition">
+        Modifier
+    </button>
+    <button class="w-full bg-red-700 hover:bg-red-900 text-white py-2 rounded-lg text-sm font-medium transition">
+        Supprimer
+    </button>
+</div>
+
+<div class="md:pt-6.5">
+    <label for="planteFilter" class="mb-2 pl-2 block text-sm font-semibold text-green-900">Tri
+        multi-critères</label>
+    <select id="planteFilter" name="department"
+        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100">
+        <option value="">Tous</option>
+        <option value="(A-Z)">(A-Z)</option>
+        <option value="(Z-A)">(Z-A)</option>
+        <option value="Croissant">Croissant</option>
+        <option value="Décroissant">Décroissant</option>
+    </select>
+</div>
+
+Catégorie : Aromatique, Succulente, Plante d'intérieur, Arbre fruitier ou Plante ornementale
+Arrosage : Fréquent, Modéré ou Faible.
+Exposition : Mi-ombre, Plein soleil, Ombre ou Lumière indirecte

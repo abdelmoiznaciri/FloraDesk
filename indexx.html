@@ -50,6 +50,8 @@
 
                     <form id="form" name="form" class="w-full space-y-4">
 
+                        <input type="hidden" name="plantid">
+
                         <div class="flex flex-col justify-center mx-auto p-2">
 
                             <div class="self-end p-1 border border-red-600 rounded-3xl">
@@ -60,7 +62,8 @@
 
                                 <div class="w-full flex flex-col">
                                     <label for="nom" class="block mb-1 text-sm font-medium text-heading">Nom</label>
-                                    <span id="nomMessageError" class="hidden text-red-700 text-xs font-medium px-3 py-1 rounded-full w-fit"></span>
+                                    <span id="nomMessageError"
+                                        class="hidden text-red-700 text-xs font-medium px-3 py-1 rounded-full w-fit"></span>
                                     <input type="text" id="nom"
                                         class="w-full rounded-xl mt-2 border border-slate-300 bg-neutral-secondary-medmt-2 ium px-4 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
                                         placeholder="" />
@@ -69,7 +72,8 @@
                                 <div class="w-full flex flex-col">
                                     <label for="nomScientifique"
                                         class="block mb-2.5 text-sm font-medium text-heading">Nom Scientifique</label>
-                                        <span id="nomScMessageError" class="hidden text-red-700 text-xs font-medium px-3 py-1 rounded-full w-fit"></span>
+                                    <span id="nomScMessageError"
+                                        class="hidden text-red-700 text-xs font-medium px-3 py-1 rounded-full w-fit"></span>
                                     <input type="text" id="nomScientifique"
                                         class="w-full rounded-xl border border-slate-300 bg-neutral-secondary-medium px-4 mt-2 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
                                         placeholder="" />
@@ -78,32 +82,49 @@
                             </div>
 
                             <div class="mb-2.5">
-                                <label for="categorie"
-                                    class="block mb-2.5 text-sm font-medium text-heading">Catégorie</label>
-                                    <span id="categorieMessageError" class="hidden text-red-700 text-xs font-medium px-3 py-1 rounded-full w-fit"></span>
-                                <input type="text" id="categorie"
-                                    class="w-full rounded-xl border border-slate-300 bg-neutral-secondary-medium px-4 mt-2 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
-                                    placeholder="" />
+                                <label for="categorieSelect" class="mb-2 block text-sm font-semibold ">Catégorie</label>
+                                <span id="categorieMessageError"
+                                    class="hidden text-red-700 text-xs font-medium px-3 py-1 rounded-full w-fit"></span>
+                                <select id="categorieSelect" name="categorieSelect"
+                                    class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100">
+                                    <option value="" disabled selected>Choisie une catégorie</option>
+                                    <option value="Aromatique">Aromatique</option>
+                                    <option value="Succulente">Succulente</option>
+                                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                                    <option value="Arbre fruitier">Arbre fruitier</option>
+                                    <option value="Plante ornementale">Plante ornementale</option>
+                                </select>
                             </div>
 
                             <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-10 mb-2.5">
 
                                 <div class="w-full flex flex-col">
-                                    <label for="arrosage"
-                                        class="block mb-2.5 text-sm font-medium text-heading">Arrosage</label>
-                                        <span id="arrosageMessageError" class="hidden text-red-700 text-xs font-medium px-3 py-1 rounded-full w-fit"></span>
-                                    <input type="text" id="arrosage"
-                                        class="w-full rounded-xl border border-slate-300 bg-neutral-secondary-medium px-4 mt-2 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
-                                        placeholder="" />
+                                    <label for="arrosageSelect"
+                                        class="mb-2 block text-sm font-semibold ">Arrosage</label>
+                                    <span id="arrosageMessageError"
+                                        class="hidden text-red-700 text-xs font-medium px-3 py-1 rounded-full w-fit"></span>
+                                    <select id="arrosageSelect" name="arrosageSelect"
+                                        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100">
+                                        <option value="" disabled selected>Choisie le type d'arrosage</option>
+                                        <option value="Fréquent">Fréquent</option>
+                                        <option value="Modéré">Modéré</option>
+                                        <option value="Faible">Faible</option>
+                                    </select>
                                 </div>
 
                                 <div class="w-full flex flex-col">
-                                    <label for="exposition"
-                                        class="block mb-2.5 text-sm font-medium text-heading">Exposition</label>
-                                        <span id="expositionMessageError" class="hidden text-red-700 text-xs font-medium px-3 py-1 rounded-full w-fit"></span>
-                                    <input type="text" id="exposition"
-                                        class="w-full rounded-xl border border-slate-300 bg-neutral-secondary-medium px-4 mt-2 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
-                                        placeholder="" />
+                                    <label for="expositionSelect"
+                                        class="mb-2 block text-sm font-semibold ">Exposition</label>
+                                    <span id="expositionMessageError"
+                                        class="hidden text-red-700 text-xs font-medium px-3 py-1 rounded-full w-fit"></span>
+                                    <select id="expositionSelect" name="expositionSelect"
+                                        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100">
+                                        <option value="" disabled selected>Choisie le type d'exposition</option>
+                                        <option value="Mi-ombre">Mi-ombre</option>
+                                        <option value="Plein soleil">Plein soleil</option>
+                                        <option value="Ombre">Ombre</option>
+                                        <option value="Lumière indirecte">Lumière indirecte</option>
+                                    </select>
                                 </div>
 
                             </div>
@@ -112,18 +133,20 @@
 
                                 <div class="w-full flex flex-col">
                                     <label for="quantity"
-                                        class="block mb-2.5 text-sm font-medium text-heading">Quantité</label>
-                                        <span id="quantityMessageError" class="hidden text-red-700 text-xs font-medium px-3 py-1 rounded-full w-fit"></span>
+                                        class="block mb-2 text-sm font-medium text-heading">Quantité</label>
+                                    <span id="quantityMessageError"
+                                        class="hidden text-red-700 text-xs font-medium px-3 py-1 rounded-full w-fit"></span>
                                     <input type="text" id="quantity"
-                                        class="w-full rounded-xl border border-slate-300 bg-neutral-secondary-medium px-4 mt-2 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
+                                        class="w-full rounded-xl border border-slate-300 bg-neutral-secondary-medium px-4 mt-1 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
                                         placeholder="" />
                                 </div>
 
                                 <div class="w-full flex flex-col">
-                                    <label for="prix" class="block mb-2.5 text-sm font-medium text-heading">Prix</label>
-                                    <span id="prixMessageError" class="hidden text-red-700 text-xs font-medium px-3 py-1 rounded-full w-fit"></span>
+                                    <label for="prix" class="block mb-2 text-sm font-medium text-heading">Prix</label>
+                                    <span id="prixMessageError"
+                                        class="hidden text-red-700 text-xs font-medium px-3 py-1 rounded-full w-fit"></span>
                                     <input type="text" id="prix"
-                                        class="w-full rounded-xl border border-slate-300 bg-neutral-secondary-medium mt-2 px-4 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
+                                        class="w-full rounded-xl border border-slate-300 bg-neutral-secondary-medium mt-1 px-4 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
                                         placeholder="" />
                                 </div>
 
@@ -166,7 +189,7 @@
                 </div>
             </div>
             <div id="statistiqueBoard" class="flex flex-wrap justify-around gap-4 mb-15">
-                
+
             </div>
             <div>
                 <div class="w-full bg-[#21452F] rounded-xl">
@@ -232,11 +255,11 @@
                     <select id="categoriePlanteFilter" name="department"
                         class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100">
                         <option value="">Tous</option>
-                        <option value="temporary">Plante d'intérieur</option>
-                        <option value="permanent">Aromatique</option>
-                        <option value="permanent">Arbre fruitier</option>
-                        <option value="permanent">Succulente</option>
-                        <option value="permanent">Plante ornementale</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
 
                     </select>
                 </div>
@@ -246,10 +269,10 @@
                     <select id="planteFilter" name="department"
                         class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100">
                         <option value="">Tous</option>
-                        <option value="permanent">(A-Z)</option>
-                        <option value="permanent">(Z-A)</option>
-                        <option value="permanent">Croissant</option>
-                        <option value="permanent">Décroissant</option>
+                        <option value="(A-Z)">(A-Z)</option>
+                        <option value="(Z-A)">(Z-A)</option>
+                        <option value="Croissant">Croissant</option>
+                        <option value="Décroissant">Décroissant</option>
                     </select>
                 </div>
             </div>

@@ -1,3 +1,4 @@
+const form = document.forms['form']
 let plantsArray = []
 fetch('./assets/plants.json')
     .then(response => response.json())
@@ -5,10 +6,9 @@ fetch('./assets/plants.json')
         plantsArray = data.plants
         console.log(plantsArray)
 
-        const plantsContainer = document.getElementById('plantsContainer')
 
-        console.log(plantsContainer)
 
+        //------------------------------------------------------------------------------------AFFICHAGE SECTION-------------------------------------------------------------------------
 
         function unitsNumber() {
             let somme = 0
@@ -23,7 +23,10 @@ fetch('./assets/plants.json')
             return somme
         }
 
-
+        function reference() {
+            let reference = plantsArray.reduce((index) => index + 1, 0)
+            return reference
+        }
 
         const statistiqueBoard = document.getElementById('statistiqueBoard')
 
@@ -38,7 +41,7 @@ fetch('./assets/plants.json')
 
         const pNbr2 = document.createElement('p')
         pNbr2.classList = 'font-bold text-3xl'
-        pNbr2.textContent = `${plantsArray.length}`
+        pNbr2.textContent = `${reference()}`
         nbrReferencielleDiv.appendChild(pNbr2)
 
         const pNbr3 = document.createElement('p')
@@ -84,9 +87,14 @@ fetch('./assets/plants.json')
         valInventairep3.textContent = 'Valeur de l’inventaire'
         valeurInventaireDiv.appendChild(valInventairep3)
 
-        affichageDesPlantes(plantsArray)
+        const plantsContainer = document.getElementById('plantsContainer')
+
+
+        // ------AFFICHAGE DYNAMIQUE----------
 
         function affichageDesPlantes(arr) {
+
+            plantsContainer.replaceChildren()
             arr.forEach(plant => {
 
                 const article = document.createElement('article')
@@ -120,6 +128,8 @@ fetch('./assets/plants.json')
                 if (plant.quantity <= 5) {
                     spanStock.classList = 'bg-red-300 text-red-900 text-xs font-medium px-3 py-1 rounded-full'
                     spanStock.textContent = `🛑 Stock critique`
+                    article.classList.remove('bg-white')
+                    article.classList.add('bg-red-100')
                 }
                 if (plant.quantity > 5) {
                     spanStock.classList = 'bg-green-100 text-green-700 text-xs font-medium px-3 py-1 rounded-full'
@@ -182,24 +192,118 @@ fetch('./assets/plants.json')
                 prixSpan.classList = 'text-sm font-medium text-emerald-600'
                 prixSpan.textContent = `Plantes prix : ${plant.price} DH`
                 prixQuantityDiv.appendChild(prixSpan)
-            })
 
+                const buttonsDiv = document.createElement('div')
+                buttonsDiv.classList = 'flex flex-col gap-2'
+                buttonsDiv.id = 'buttonsDiv'
+                div3.appendChild(buttonsDiv)
+
+                const modifierBtn = document.createElement('button')
+                modifierBtn.classList = 'modifierBtn w-full bg-gray-500 hover:bg-gray-800 text-white py-2 rounded-lg text-sm font-medium transition'
+                modifierBtn.textContent = 'Modifier'
+                modifierBtn.dataset.id = `${plant.id}`
+                buttonsDiv.appendChild(modifierBtn)
+
+                const supprimerBtn = document.createElement('button')
+                supprimerBtn.classList = 'supprimerBtn w-full bg-red-700 hover:bg-red-900 text-white py-2 rounded-lg text-sm font-medium transition'
+                supprimerBtn.textContent = 'Supprimer'
+                supprimerBtn.dataset.id = `${plant.id}`
+                buttonsDiv.appendChild(supprimerBtn)
+
+            })
         }
+
+        affichageDesPlantes(plantsArray)
+
+        //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+        //------------------------------------------------------------------------------------SEARCH SECTION-------------------------------------------------------------------------
+
+        const planteSearch = document.getElementById('planteSearch')
+
+        let selectedCategorie = ''
+
+        planteSearch.addEventListener('input', () => {
+            console.log(planteSearch.value)
+            let searchedPlant = plantsArray.filter(plant => {
+                if (plant.name.trim().toLowerCase().includes(planteSearch.value.trim().toLowerCase())) {
+                    return plant.name
+                }
+                if (plant.scientificName.trim().toLowerCase().includes(planteSearch.value.trim().toLowerCase())) {
+                    return plant.scientificName
+                }
+            })
+            affichageDesPlantes(searchedPlant)
+        })
+
+        const categoriePlanteFilter = document.getElementById('categoriePlanteFilter')
+
+        categoriePlanteFilter.addEventListener('change', () => {
+            console.log(categoriePlanteFilter.value)
+            selectedCategorie = plantsArray.filter(plant => plant.category.trim().toLowerCase().includes(categoriePlanteFilter.value.trim().toLowerCase()))
+            affichageDesPlantes(selectedCategorie)
+        })
+
+        const planteFilter = document.getElementById('planteFilter')
+
+        planteFilter.addEventListener('change', () => {
+            if (planteFilter.value === '') {
+                affichageDesPlantes(plantsArray)
+            }
+            if (planteFilter.value === '(A-Z)') {
+                let A_Z_Choice = plantsArray.toSorted((a, b) => a.name.localeCompare(b.name))
+                console.log(A_Z_Choice)
+                affichageDesPlantes(A_Z_Choice)
+            }
+            if (planteFilter.value === '(Z-A)') {
+                let Z_A_Choice = plantsArray.toSorted((a, b) => b.name.localeCompare(a.name))
+                affichageDesPlantes(Z_A_Choice)
+            }
+            if (planteFilter.value === 'Croissant') {
+                let croissantChoice = plantsArray.toSorted((a, b) => a.quantity - b.quantity)
+                affichageDesPlantes(croissantChoice)
+            }
+            if (planteFilter.value === 'Décroissant') {
+                let decroissantChoice = plantsArray.toSorted((a, b) => b.quantity - a.quantity)
+                affichageDesPlantes(decroissantChoice)
+            }
+            if (planteFilter.value === '(A-Z)' && selectedCategorie != '') {
+                let A_Z_Choice = selectedCategorie.toSorted((a, b) => a.name.localeCompare(b.name))
+                console.log(A_Z_Choice)
+                affichageDesPlantes(A_Z_Choice)
+            }
+            if (planteFilter.value === '(Z-A)' && selectedCategorie != '') {
+                let Z_A_Choice = selectedCategorie.toSorted((a, b) => b.name.localeCompare(a.name))
+                affichageDesPlantes(Z_A_Choice)
+            }
+            if (planteFilter.value === 'Croissant' && selectedCategorie != '') {
+                let croissantChoice = selectedCategorie.toSorted((a, b) => a.quantity - b.quantity)
+                affichageDesPlantes(croissantChoice)
+            }
+            if (planteFilter.value === 'Décroissant' && selectedCategorie != '') {
+                let decroissantChoice = selectedCategorie.toSorted((a, b) => b.quantity - a.quantity)
+                affichageDesPlantes(decroissantChoice)
+            }
+        })
+
+        //---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+        //------------------------------------------------------------------------------------CREATE SECTION-------------------------------------------------------------------------
+
 
         const btnAjouter = document.getElementById('btnAjouter')
         const formModal = document.getElementById('formModal')
         const btnSauvegarder = document.getElementById('btnSauvegarder')
-        const form = document.forms['form']
 
         console.log(form)
 
-        btnAjouter.addEventListener('click', event => {
+        btnAjouter.addEventListener('click', () => {
             formModal.classList.remove('hidden')
         })
 
         const closeFormBtn = document.getElementById('closeFormBtn')
 
-        closeFormBtn.addEventListener('click', event => {
+        closeFormBtn.addEventListener('click', () => {
             formModal.classList.add('hidden')
         })
 
@@ -213,21 +317,20 @@ fetch('./assets/plants.json')
 
         const nameRegex = /^(?=.*[a-zA-ZÀ-ÿœŒæÆ])[a-zA-ZÀ-ÿœŒæÆ _-]{2,}$/
         const scientificNameRegex = /^(?=.*[a-zA-ZÀ-ÿœŒæÆ])[a-zA-ZÀ-ÿœŒæÆ _-]{6,}$/
-        const categorieRegex = /^(Aromatique|Succulente|Plante d'intérieur|Arbre fruitier|Plante ornementale)$/
         const quantityRegex = /^\d+$/
         const priceRegex = /^\d+(\.\d+)?$/
-        const wateringRegex = /^(Fréquent|Modéré|Faible)$/
-        const expositionRegex = /^(Mi-ombre|Plein soleil|Ombre|Lumière indirecte)$/
 
-        function validationRegex() {
+        // ------Regex Validation----------
 
-            Name = form.nom.value
-            scientificName = form.nomScientifique.value
-            category = form.categorie.value
-            watering = form.arrosage.value
-            exposition = form.exposition.value
-            quantity = form.quantity.value
-            price = form.prix.value
+        let Name = form.nom.value
+        let scientificName = form.nomScientifique.value
+        let category = form.categorieSelect.value
+        let watering = form.arrosageSelect.value
+        let exposition = form.expositionSelect.value
+        let quantity = Number(form.quantity.value)
+        let price = Number(form.prix.value)
+
+        function validationRegex(Name, scientificName, category, watering, exposition, quantity, price) {
 
             let valid = true
 
@@ -249,27 +352,27 @@ fetch('./assets/plants.json')
             if (!nameRegex.test(Name)) {
                 valid = false
                 nomMessageError.classList.remove('hidden')
-                nomMessageError.textContent = 'Veuillez saisir au moins 2 caractères contenant au moins une lettre (lettres, espaces, tirets - et _ uniquement).'
+                nomMessageError.textContent = 'Veuillez saisir au moins 2 caractères contenant (lettres, espaces, tirets - et _ uniquement).'
             }
             if (!scientificNameRegex.test(scientificName)) {
                 valid = false
                 nomScMessageError.classList.remove('hidden')
-                nomScMessageError.textContent = 'Veuillez saisir au moins 6 caractères contenant au moins une lettre (lettres, espaces, tirets - et _ uniquement).'
+                nomScMessageError.textContent = 'Veuillez saisir au moins 6 caractères contenant (lettres, espaces, tirets - et _ uniquement).'
             }
-            if (!categorieRegex.test(category)) {
+            if (category === '') {
                 valid = false
                 categorieMessageError.classList.remove('hidden')
-                categorieMessageError.textContent = `Veuillez sélectionner une categorie valide parmi : Aromatique, Succulente, Plante d'intérieur, Arbre fruitier ou Plante ornementale.`
+                categorieMessageError.textContent = 'Veuillez choisir un choix.'
             }
-            if (!wateringRegex.test(watering)) {
+            if (watering === '') {
                 valid = false
                 arrosageMessageError.classList.remove('hidden')
-                arrosageMessageError.textContent = 'Veuillez sélectionner une fréquence valide parmi : Fréquent, Modéré ou Faible.'
+                arrosageMessageError.textContent = 'Veuillez choisir un choix.'
             }
-            if (!expositionRegex.test(exposition)) {
+            if (exposition === '') {
                 valid = false
                 expositionMessageError.classList.remove('hidden')
-                expositionMessageError.textContent = 'Veuillez choisir une exposition valide parmi : Mi-ombre, Plein soleil, Ombre ou Lumière indirecte.'
+                expositionMessageError.textContent = 'Veuillez choisir un choix.'
             }
             if (!quantityRegex.test(quantity)) {
                 valid = false
@@ -279,22 +382,136 @@ fetch('./assets/plants.json')
             if (!priceRegex.test(price)) {
                 valid = false
                 prixMessageError.classList.remove('hidden')
-                prixMessageError.textContent = 'Veuillez saisir un nombre valide en utilisant un point pour les décimales (ex. : 12.5).'
+                prixMessageError.textContent = 'Veuillez saisir un nombre.'
             }
 
             return valid
         }
 
+
+
         btnSauvegarder.addEventListener('click', event => {
+
             event.preventDefault()
-            validationRegex()
+            validationRegex(Name, scientificName, category, watering, exposition, quantity, price)
             console.log(validationRegex())
-            if (validationRegex() === false) {
+            if (validationRegex(Name, scientificName, category, watering, exposition, quantity, price) === false) {
                 console.log('valid false')
             }
-            if (validationRegex() === true) {
-                plantsArray.push({ name: Name, scientificName, category, watering, exposition, quantity, price, image: './assets/image2.png' })
+            if (validationRegex(Name, scientificName, category, watering, exposition, quantity, price) === true) {
+                plantsArray.push({ id: Date.now(), name: Name, scientificName, category, watering, exposition, quantity, price, image: './assets/image2.png' })
             }
+            reference()
+            pNbr2.textContent = `${reference()}`
+            unitsNumber()
+            unitspNbr2.textContent = `${unitsNumber()} Unités`
+            valeurInvenataire()
+            valInventairep2.textContent = `${valeurInvenataire()} DH`
             affichageDesPlantes(plantsArray)
+
         })
+
+
+        //------------------------------------------------------------------------------------MODIFICATION ET SUPPRESSION SECTION-------------------------------------------------------------------------
+
+        plantsContainer.addEventListener('click', event => {
+            let btn = event.target
+            if (btn.classList.contains('modifierBtn')) {
+                console.log(form.plantid.value)
+                console.log('modifier')
+                modifierPlante(btn)
+
+            }
+            if (btn.classList.contains('supprimerBtn')) {
+                console.log('supprimer')
+                supprimerPlante(btn)
+            }
+        })
+
+        // ---------SUPPRIMER FUNCTION----------
+
+        function supprimerPlante(btn) {
+            plantsArray.splice(plantsArray.findIndex(plant => plant.id === btn.dataset.id), 1)
+            reference()
+            pNbr2.textContent = `${reference()}`
+            unitsNumber()
+            unitspNbr2.textContent = `${unitsNumber()} Unités`
+            valeurInvenataire()
+            valInventairep2.textContent = `${valeurInvenataire()} DH`
+            affichageDesPlantes(plantsArray)
+        }
+
+        //----------MODIFICATION DUNCTION---------
+
+        function modifierPlante(btn) {
+
+            let plant = plantsArray.find(plant => plant.id == btn.dataset.id)
+
+            formModal.classList.remove('hidden')
+
+            form.nom.value = plant.name
+            form.nomScientifique.value = plant.scientificName
+            form.categorieSelect.value = plant.category
+            form.expositionSelect.value = plant.exposition
+            form.arrosageSelect.value = plant.watering
+            form.quantity.value = plant.quantity
+            form.prix.value = plant.price
+
+            form.plantid.value = plant.id
+
+            btnSauvegarder.addEventListener('click', event => {
+
+
+                event.preventDefault()
+                // btnSauvegarder.classList.add('btnModifier')
+
+                let Name = form.nom.value
+                let scientificName = form.nomScientifique.value
+                let category = form.categorieSelect.value
+                let watering = form.arrosageSelect.value
+                let exposition = form.expositionSelect.value
+                let quantity = Number(form.quantity.value)
+                let price = Number(form.prix.value)
+
+                validationRegex(Name, scientificName, category, watering, exposition, quantity, price)
+
+                if (validationRegex(Name, scientificName, category, watering, exposition, quantity, price) === false) {
+                    console.log('valid false')
+                }
+                if (validationRegex(Name, scientificName, category, watering, exposition, quantity, price) === true) {
+
+
+                    console.log(btnSauvegarder.classList)
+                    plant = plantsArray.find(plant => plant.id == form.plantid.value)
+
+                    plant.name = Name
+                    plant.scientificName = scientificName
+                    plant.category = category
+                    plant.exposition = exposition
+                    plant.watering = watering
+                    plant.quantity = quantity
+                    plant.price = price
+                    plant.image = plant.image
+
+                    console.log(plant)
+
+                    btnSauvegarder.classList.remove('btnModifier')
+
+                    console.log(btnSauvegarder.classList)
+
+                }
+
+                reference()
+                pNbr2.textContent = `${reference()}`
+                unitsNumber()
+                unitspNbr2.textContent = `${unitsNumber()} Unités`
+                valeurInvenataire()
+                valInventairep2.textContent = `${valeurInvenataire()} DH`
+                console.log(plantsArray)
+                affichageDesPlantes(plantsArray)
+
+            })
+            console.log(plantsArray)
+        }
+
     })
