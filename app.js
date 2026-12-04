@@ -218,10 +218,9 @@ fetch('./assets/plants.json')
 
         const planteSearch = document.getElementById('planteSearch')
         const plantSearchNotFound = document.getElementById('plantSearchNotFound')
-        let selectedCategorie = ''
 
         planteSearch.addEventListener('input', () => {
-            
+
             let searchedPlant = plantsArray.filter(plant => {
                 if (plant.name.trim().toLowerCase().includes(planteSearch.value.trim().toLowerCase())) {
                     return plant.name
@@ -239,6 +238,7 @@ fetch('./assets/plants.json')
         })
 
         const categoriePlanteFilter = document.getElementById('categoriePlanteFilter')
+        let selectedCategorie = ''
 
         categoriePlanteFilter.addEventListener('change', () => {
             selectedCategorie = plantsArray.filter(plant => plant.category.trim().toLowerCase().includes(categoriePlanteFilter.value.trim().toLowerCase()))
@@ -248,46 +248,46 @@ fetch('./assets/plants.json')
         const planteFilter = document.getElementById('planteFilter')
 
         planteFilter.addEventListener('change', () => {
-            
+
             if (planteFilter.value === '') {
                 affichageDesPlantes(plantsArray)
             }
-            
+
             if (planteFilter.value === '(A-Z)') {
                 let A_Z_Choice = plantsArray.toSorted((a, b) => a.name.localeCompare(b.name))
                 affichageDesPlantes(A_Z_Choice)
             }
-            
+
             if (planteFilter.value === '(Z-A)') {
                 let Z_A_Choice = plantsArray.toSorted((a, b) => b.name.localeCompare(a.name))
                 affichageDesPlantes(Z_A_Choice)
             }
-            
+
             if (planteFilter.value === 'Croissant') {
                 let croissantChoice = plantsArray.toSorted((a, b) => a.quantity - b.quantity)
                 affichageDesPlantes(croissantChoice)
             }
-            
+
             if (planteFilter.value === 'Décroissant') {
                 let decroissantChoice = plantsArray.toSorted((a, b) => b.quantity - a.quantity)
                 affichageDesPlantes(decroissantChoice)
             }
-            
+
             if (planteFilter.value === '(A-Z)' && selectedCategorie != '') {
                 let A_Z_Choice = selectedCategorie.toSorted((a, b) => a.name.localeCompare(b.name))
                 affichageDesPlantes(A_Z_Choice)
             }
-            
+
             if (planteFilter.value === '(Z-A)' && selectedCategorie != '') {
                 let Z_A_Choice = selectedCategorie.toSorted((a, b) => b.name.localeCompare(a.name))
                 affichageDesPlantes(Z_A_Choice)
             }
-            
+
             if (planteFilter.value === 'Croissant' && selectedCategorie != '') {
                 let croissantChoice = selectedCategorie.toSorted((a, b) => a.quantity - b.quantity)
                 affichageDesPlantes(croissantChoice)
             }
-            
+
             if (planteFilter.value === 'Décroissant' && selectedCategorie != '') {
                 let decroissantChoice = selectedCategorie.toSorted((a, b) => b.quantity - a.quantity)
                 affichageDesPlantes(decroissantChoice)
@@ -352,37 +352,37 @@ fetch('./assets/plants.json')
                 nomMessageError.classList.remove('hidden')
                 nomMessageError.textContent = 'Veuillez saisir au moins 2 caractères contenant (lettres, espaces, tirets - et _ uniquement).'
             }
-            
+
             if (!scientificNameRegex.test(scientificName)) {
                 valid = false
                 nomScMessageError.classList.remove('hidden')
                 nomScMessageError.textContent = 'Veuillez saisir au moins 6 caractères contenant (lettres, espaces, tirets - et _ uniquement).'
             }
-            
+
             if (category === '') {
                 valid = false
                 categorieMessageError.classList.remove('hidden')
                 categorieMessageError.textContent = 'Veuillez choisir un choix.'
             }
-            
+
             if (watering === '') {
                 valid = false
                 arrosageMessageError.classList.remove('hidden')
                 arrosageMessageError.textContent = 'Veuillez choisir un choix.'
             }
-            
+
             if (exposition === '') {
                 valid = false
                 expositionMessageError.classList.remove('hidden')
                 expositionMessageError.textContent = 'Veuillez choisir un choix.'
             }
-            
+
             if (!quantityRegex.test(quantity)) {
                 valid = false
                 quantityMessageError.classList.remove('hidden')
                 quantityMessageError.textContent = 'Veuillez saisirun nombre entier positif (chiffres sans virgule ni point).'
             }
-            
+
             if (!priceRegex.test(price)) {
                 valid = false
                 prixMessageError.classList.remove('hidden')
@@ -405,21 +405,21 @@ fetch('./assets/plants.json')
             let price = form.prix.value.trim()
 
             event.preventDefault()
-            
+
             validationRegex(Name, scientificName, category, watering, exposition, quantity, price)
-            
+
             if (validationRegex(Name, scientificName, category, watering, exposition, quantity, price) === true) {
                 plantsArray.push({ id: Date.now(), name: Name, scientificName, category, watering, exposition, quantity: Number(quantity), price: Number(price), image: './assets/image2.png' })
             }
-            
+
             reference()
-            
+
             pNbr2.textContent = `${reference()}`
             unitsNumber()
             unitspNbr2.textContent = `${unitsNumber()} Unités`
             valeurInvenataire()
             valInventairep2.textContent = `${valeurInvenataire()} DH`
-            
+
             affichageDesPlantes(plantsArray)
 
         })
@@ -429,7 +429,7 @@ fetch('./assets/plants.json')
 
         plantsContainer.addEventListener('click', event => {
             let btn = event.target
-            
+
             if (btn.classList.contains('modifierBtn')) {
                 Swal.fire({
                     title: "Êtes-vous sûr(e)",
@@ -446,10 +446,8 @@ fetch('./assets/plants.json')
                     }
                 });
 
-
-
             }
-            
+
             if (btn.classList.contains('supprimerBtn')) {
                 Swal.fire({
                     title: "Êtes-vous sûr(e)",
@@ -478,14 +476,14 @@ fetch('./assets/plants.json')
         function supprimerPlante(btn) {
 
             plantsArray.splice(plantsArray.findIndex(plant => plant.id === btn.dataset.id), 1)
-            
+
             reference()
             pNbr2.textContent = `${reference()}`
             unitsNumber()
             unitspNbr2.textContent = `${unitsNumber()} Unités`
             valeurInvenataire()
             valInventairep2.textContent = `${valeurInvenataire()} DH`
-            
+
             affichageDesPlantes(plantsArray)
         }
 
@@ -536,8 +534,6 @@ fetch('./assets/plants.json')
                     plant.price = price
                     plant.image = plant.image
 
-                    btnSauvegarder.classList.remove('btnModifier')
-
                 }
 
                 reference()
@@ -546,8 +542,11 @@ fetch('./assets/plants.json')
                 unitspNbr2.textContent = `${unitsNumber()} Unités`
                 valeurInvenataire()
                 valInventairep2.textContent = `${valeurInvenataire()} DH`
+
                 formModal.classList.add('hidden')
+
                 affichageDesPlantes(plantsArray)
+
                 Swal.fire({
                     title: "Modification effectuée avec succès !",
                     text: "Modifié avec succès.",
@@ -557,4 +556,58 @@ fetch('./assets/plants.json')
 
             })
         }
+
+        const weatherSearch = document.getElementById('weatherSearch')
+        const meteoWidget = document.getElementById('meteoWidget')
+        const meteoNotFound = document.getElementById('meteoNotFound')
+        const villeMeteoInfo = document.getElementById('villeMeteoInfo')
+        const weatherSearchButton = document.getElementById('weatherSearchButton')
+        const villeRechercher = document.getElementById('villeRechercher')
+        const degrerCelecius = document.getElementById('degrerCelecius')
+        const loaderSpinner = document.getElementById('loaderSpinner')
+        const windInfo = document.getElementById('windInfo')
+        const precipitationInfo = document.getElementById('precipitationInfo')
+
+        weatherSearchButton.addEventListener('click', () => {
+
+            loaderSpinner.classList.remove('hidden')
+            villeMeteoInfo.classList.add('hidden')
+
+            fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${weatherSearch.value}&count=1&language=en&format=json`)
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data)
+                    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${data.results[0].latitude}&longitude=${data.results[0].longitude}&hourly=temperature_2m,wind_speed_10m,precipitation,is_day,rain,relative_humidity_2m,weather_code&timezone=auto`)
+                        .then(response => response.json())
+                        .then(data => {
+                            console.log(data)
+                            const currentDate = new Date().toISOString().slice(0, 13)
+                            console.log(data.hourly.time.findIndex(time => time.includes(currentDate)))
+                            console.log(data.hourly.temperature_2m[data.hourly.time.findIndex(time => time.includes(currentDate))])
+
+                            meteoNotFound.classList.add('hidden')
+                            villeMeteoInfo.classList.remove('hidden')
+
+                            villeRechercher.textContent = `📍 ${weatherSearch.value}`
+                            degrerCelecius.textContent = `${data.hourly.temperature_2m[data.hourly.time.findIndex(time => time.includes(currentDate))]}°`
+                            windInfo.textContent= `${data.hourly.wind_speed_10m[data.hourly.time.findIndex(time => time.includes(currentDate))]} KM/H`
+                            precipitationInfo.textContent= `${data.hourly.precipitation[data.hourly.time.findIndex(time => time.includes(currentDate))]} MM`
+
+                        })
+                }
+
+                )
+                .catch(error => {
+
+                    meteoNotFound.classList.remove('hidden')
+                    villeMeteoInfo.classList.add('hidden')
+
+                })
+                .finally(() => {
+                    loaderSpinner.classList.add('hidden')
+                })
+
+        })
+
+
     })
