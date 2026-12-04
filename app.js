@@ -580,6 +580,7 @@ fetch('./assets/plants.json')
                 .then(response => response.json())
                 .then(data => {
                     console.log(data)
+                    let cityName = data.results[0].name
                     fetch(`https://api.open-meteo.com/v1/forecast?latitude=${data.results[0].latitude}&longitude=${data.results[0].longitude}&hourly=temperature_2m,wind_speed_10m,precipitation,is_day,rain,relative_humidity_2m,weather_code&timezone=auto`)
                         .then(response => response.json())
                         .then(data => {
@@ -591,7 +592,7 @@ fetch('./assets/plants.json')
                             meteoNotFound.classList.add('hidden')
                             villeMeteoInfo.classList.remove('hidden')
 
-                            villeRechercher.textContent = `📍 ${weatherSearch.value}`
+                            villeRechercher.textContent = `📍 ${cityName}`
                             degrerCelecius.textContent = `${data.hourly.temperature_2m[data.hourly.time.findIndex(time => time.includes(currentDate))]}°`
                             windInfo.textContent = `${data.hourly.wind_speed_10m[data.hourly.time.findIndex(time => time.includes(currentDate))]} KM/H`
                             precipitationInfo.textContent = `${data.hourly.precipitation[data.hourly.time.findIndex(time => time.includes(currentDate))]} MM`
