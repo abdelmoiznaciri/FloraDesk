@@ -590,8 +590,8 @@ fetch('./assets/plants.json')
 
                             villeRechercher.textContent = `📍 ${weatherSearch.value}`
                             degrerCelecius.textContent = `${data.hourly.temperature_2m[data.hourly.time.findIndex(time => time.includes(currentDate))]}°`
-                            windInfo.textContent= `${data.hourly.wind_speed_10m[data.hourly.time.findIndex(time => time.includes(currentDate))]} KM/H`
-                            precipitationInfo.textContent= `${data.hourly.precipitation[data.hourly.time.findIndex(time => time.includes(currentDate))]} MM`
+                            windInfo.textContent = `${data.hourly.wind_speed_10m[data.hourly.time.findIndex(time => time.includes(currentDate))]} KM/H`
+                            precipitationInfo.textContent = `${data.hourly.precipitation[data.hourly.time.findIndex(time => time.includes(currentDate))]} MM`
 
                         })
                 }
@@ -608,6 +608,5 @@ fetch('./assets/plants.json')
                 })
 
         })
-
-
     })
+    .catch(error => plantsNotFound.classList.remove('hidden'))
