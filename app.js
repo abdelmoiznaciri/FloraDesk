@@ -395,7 +395,6 @@ fetch('./assets/plants.json')
 
 
         btnSauvegarder.addEventListener('click', event => {
-
             let Name = form.nom.value
             let scientificName = form.nomScientifique.value
             let category = form.categorieSelect.value
@@ -407,9 +406,13 @@ fetch('./assets/plants.json')
             event.preventDefault()
 
             validationRegex(Name, scientificName, category, watering, exposition, quantity, price)
-
-            if (validationRegex(Name, scientificName, category, watering, exposition, quantity, price) === true) {
-                plantsArray.push({ id: Date.now(), name: Name, scientificName, category, watering, exposition, quantity: Number(quantity), price: Number(price), image: './assets/image2.png' })
+            
+            // if(form.plantid.value){
+            //     console.log(1)
+            // }
+            
+            if (validationRegex(Name, scientificName, category, watering, exposition, quantity, price) === true && form.plantid.value == '') {
+                plantsArray.push({id : Date.now(), name: Name, scientificName, category, watering, exposition, quantity: Number(quantity), price: Number(price), image: "assets/plant.jpg" })
             }
 
             reference()
@@ -487,7 +490,7 @@ fetch('./assets/plants.json')
             affichageDesPlantes(plantsArray)
         }
 
-        //----------MODIFICATION DUNCTION---------
+        //----------MODIFICATION FUNCTION---------
 
         function modifierPlante(btn) {
 
