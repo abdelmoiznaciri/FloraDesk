@@ -21,7 +21,8 @@ fetch('./assets/plants.json')
         }
 
         function reference() {
-            let reference = plantsArray.reduce((index) => index + 1, 0)
+            let plantsMoreThen0 = plantsArray.filter(plant => plant.quantity > 0)
+            let reference = plantsMoreThen0.length
             return reference
         }
 
@@ -395,6 +396,7 @@ fetch('./assets/plants.json')
 
 
         btnSauvegarder.addEventListener('click', event => {
+
             let Name = form.nom.value
             let scientificName = form.nomScientifique.value
             let category = form.categorieSelect.value
@@ -405,23 +407,21 @@ fetch('./assets/plants.json')
 
             event.preventDefault()
 
-            validationRegex(Name, scientificName, category, watering, exposition, quantity, price)
-            
-            // if(form.plantid.value){
-            //     console.log(1)
-            // }
-            
             if (validationRegex(Name, scientificName, category, watering, exposition, quantity, price) === true && form.plantid.value == '') {
-                plantsArray.push({id : Date.now(), name: Name, scientificName, category, watering, exposition, quantity: Number(quantity), price: Number(price), image: "assets/plant.jpg" })
+                plantsArray.push({ id: Date.now(), name: Name, scientificName, category, watering, exposition, quantity: Number(quantity), price: Number(price), image: "assets/plant.jpg" })
+                
+                reference()
+                pNbr2.textContent = `${reference()}`
+                
+                unitsNumber()
+                unitspNbr2.textContent = `${unitsNumber()} Unités`
+                
+                valeurInvenataire()
+                valInventairep2.textContent = `${valeurInvenataire()} DH`
+                
+                formModal.classList.add('hidden')
+
             }
-
-            reference()
-
-            pNbr2.textContent = `${reference()}`
-            unitsNumber()
-            unitspNbr2.textContent = `${unitsNumber()} Unités`
-            valeurInvenataire()
-            valInventairep2.textContent = `${valeurInvenataire()} DH`
 
             affichageDesPlantes(plantsArray)
 
@@ -520,11 +520,7 @@ fetch('./assets/plants.json')
                 let quantity = Number(form.quantity.value)
                 let price = Number(form.prix.value)
 
-                validationRegex(Name, scientificName, category, watering, exposition, quantity, price)
-
-                if (validationRegex(Name, scientificName, category, watering, exposition, quantity, price) === false) {
-                }
-                if (validationRegex(Name, scientificName, category, watering, exposition, quantity, price) === true) {
+                if (validationRegex(Name, scientificName, category, watering, exposition, quantity, price) === true && form.plantid.value != '') {
 
                     plant = plantsArray.find(plant => plant.id == form.plantid.value)
 
@@ -537,25 +533,27 @@ fetch('./assets/plants.json')
                     plant.price = price
                     plant.image = plant.image
 
+                    form.plantid.value = ''
+
+                    reference()
+                    pNbr2.textContent = `${reference()}`
+                    unitsNumber()
+                    unitspNbr2.textContent = `${unitsNumber()} Unités`
+                    valeurInvenataire()
+                    valInventairep2.textContent = `${valeurInvenataire()} DH`
+
+                    formModal.classList.add('hidden')
+
+                    Swal.fire({
+                        title: "Modification effectuée avec succès !",
+                        text: "Modifié avec succès.",
+                        confirmButtonColor: "#009205",
+                        icon: "success"
+                    });
+
                 }
 
-                reference()
-                pNbr2.textContent = `${reference()}`
-                unitsNumber()
-                unitspNbr2.textContent = `${unitsNumber()} Unités`
-                valeurInvenataire()
-                valInventairep2.textContent = `${valeurInvenataire()} DH`
-
-                formModal.classList.add('hidden')
-
                 affichageDesPlantes(plantsArray)
-
-                Swal.fire({
-                    title: "Modification effectuée avec succès !",
-                    text: "Modifié avec succès.",
-                    confirmButtonColor: "#009205",
-                    icon: "success"
-                });
 
             })
         }
