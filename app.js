@@ -21,8 +21,8 @@ fetch('./assets/plants.json')
         }
 
         function reference() {
-            let plantsMoreThen0 = plantsArray.filter(plant => plant.quantity > 0)
-            let reference = plantsMoreThen0.length
+            let plantsplusThen0 = plantsArray.filter(plant => plant.quantity > 0)
+            let reference = plantsplusThen0.length
             return reference
         }
 
