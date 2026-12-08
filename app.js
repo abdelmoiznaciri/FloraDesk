@@ -264,14 +264,24 @@ fetch('./assets/plants.json')
                 affichageDesPlantes(Z_A_Choice)
             }
 
-            if (planteFilter.value === 'Croissant') {
-                let croissantChoice = plantsArray.toSorted((a, b) => a.quantity - b.quantity)
-                affichageDesPlantes(croissantChoice)
+            if (planteFilter.value === 'Quantité Croissant') {
+                let QuantitécroissantChoice = plantsArray.toSorted((a, b) => a.quantity - b.quantity)
+                affichageDesPlantes(QuantitécroissantChoice)
             }
 
-            if (planteFilter.value === 'Décroissant') {
-                let decroissantChoice = plantsArray.toSorted((a, b) => b.quantity - a.quantity)
-                affichageDesPlantes(decroissantChoice)
+            if (planteFilter.value === 'Quantité Décroissant') {
+                let QuantitédecroissantChoice = plantsArray.toSorted((a, b) => b.quantity - a.quantity)
+                affichageDesPlantes(QuantitédecroissantChoice)
+            }
+
+            if (planteFilter.value === 'Prix Croissant') {
+                let PrixcroissantChoice = plantsArray.toSorted((a, b) => a.price - b.price)
+                affichageDesPlantes(PrixcroissantChoice)
+            }
+
+            if (planteFilter.value === 'Prix Décroissant') {
+                let PrixdecroissantChoice = plantsArray.toSorted((a, b) => b.price - a.price)
+                affichageDesPlantes(PrixdecroissantChoice)
             }
 
             if (planteFilter.value === '(A-Z)' && selectedCategorie != '') {
@@ -284,14 +294,24 @@ fetch('./assets/plants.json')
                 affichageDesPlantes(Z_A_Choice)
             }
 
-            if (planteFilter.value === 'Croissant' && selectedCategorie != '') {
-                let croissantChoice = selectedCategorie.toSorted((a, b) => a.quantity - b.quantity)
-                affichageDesPlantes(croissantChoice)
+            if (planteFilter.value === 'Quantité Croissant' && selectedCategorie != '') {
+                let QuantitécroissantChoice = selectedCategorie.toSorted((a, b) => a.quantity - b.quantity)
+                affichageDesPlantes(QuantitécroissantChoice)
             }
 
-            if (planteFilter.value === 'Décroissant' && selectedCategorie != '') {
-                let decroissantChoice = selectedCategorie.toSorted((a, b) => b.quantity - a.quantity)
-                affichageDesPlantes(decroissantChoice)
+            if (planteFilter.value === 'Quantité Décroissant' && selectedCategorie != '') {
+                let QuantitédecroissantChoice = selectedCategorie.toSorted((a, b) => b.quantity - a.quantity)
+                affichageDesPlantes(QuantitédecroissantChoice)
+            }
+
+            if (planteFilter.value === 'Prix Croissant' && selectedCategorie != '') {
+                let PrixcroissantChoice = selectedCategorie.toSorted((a, b) => a.price - b.price)
+                affichageDesPlantes(PrixcroissantChoice)
+            }
+
+            if (planteFilter.value === 'Prix Décroissant' && selectedCategorie != '') {
+                let PrixdecroissantChoice = selectedCategorie.toSorted((a, b) => b.price - a.price)
+                affichageDesPlantes(PrixdecroissantChoice)
             }
         })
 
